@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0
+
+- Pure `aside` CLI remote control plane over Streamable HTTP (stateless MCP `2025-11-25`) and `stdio` with 8 core tools (`exec`, `session_list`, `session_inspect`, `session_stop`, `memory_search`, `memory_read`, `history_search`, `history_read`), 3-sentence minimal instructions, and `guard` default permission.
+- Flat 10-module layout (`aside`, `cli`, `config`, `http`, `inflight`, `log`, `parse`, `run`, `server`, `stdio`), public package `exports`, zero comments, and CLI-only `process.env` boundary.
+- Two user extension slots: `onDone` completion hook (sync and background sweep) and optional `slots` (`tools` + `instructions`) extension.
+- Optional Poke integration (`integrations/poke/`): background completion push (`onDone`), silent `callback_reply` MCP tool, `push`/`ask` CLI, standalone `serve.js` entrypoint, and Aside user skill.
