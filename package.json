@@ -1,0 +1,32 @@
+{
+  "name": "aside-cockpit",
+  "version": "0.1.2",
+  "license": "MIT",
+  "description": "Remote session control plane for Aside CLI over Streamable HTTP and stdio MCP",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "aside-cockpit": "./bin/aside-cockpit"
+  },
+  "exports": {
+    ".": "./src/server.js",
+    "./aside": "./src/aside.js",
+    "./cli": "./src/cli.js",
+    "./config": "./src/config.js",
+    "./http": "./src/http.js",
+    "./inflight": "./src/inflight.js",
+    "./log": "./src/log.js",
+    "./parse": "./src/parse.js",
+    "./run": "./src/run.js",
+    "./server": "./src/server.js",
+    "./stdio": "./src/stdio.js",
+    "./poke": "./integrations/poke/poke.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.0",
+    "@modelcontextprotocol/server": "2.1.0",
+    "zod": "4.6.5"
+  }
+}
