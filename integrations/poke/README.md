@@ -1,0 +1,59 @@
+# Poke Integration
+
+Optional Poke extension for `aside-cockpit`. Adds background completion push (`onDone`), silent callback replies (`callback_reply`), a CLI (`push` / `ask`), and an Aside user skill without modifying the 10-module core.
+
+Poke Recipe: [Aside Browser](https://poke.com/r/0Yh5f2YWSIr)
+
+## What It Adds
+
+- **`onDone` completion push (`poke.js`)**: When a long `exec` finishes in the background, posts an `[aside]`-prefixed structured JSON object (`message`, optional `title`, `status`, `session_id`, `summary`, `next_action`) to the Poke V2 inbound API with up to 3 retries and fail-loud alert logging.
+- **Inbound `[poke]` tagging (`poke.js` + `serve.js`)**: Exposes `promptPrefix` (`[poke]`) for `createAside` so Poke-originated `exec` prompts carry an explicit source tag.
+- **`callback_reply` MCP tool (`poke.js`)**: 10th MCP tool registered through core `slots`, letting Poke answer an Aside `[aside] [callback]` ask silently without messaging the user.
+- **`cli.js` (`push` / `ask`)**: One-way verified push (`HTTP 200` and `"success": true`) and silent round-trip question (`ask` waiting on `callback_reply`).
+- **`skill/SKILL.md`**: Aside user skill you can copy or symlink to `~/.aside/u/0/skills/user/poke/SKILL.md`.
+
+## Requirements
+
+- `aside-cockpit` installed (Node.js 22+ and `aside` CLI)
+- Poke V2 API key (`POKE_API_KEY`) from `poke.com/kitchen` under API Keys (legacy `pk_` keys do not work)
+
+## Run the Server with Poke Slot
+
+### Always-on (Tailscale Funnel or TLS reverse proxy)
+
+```bash
+export ASIDE_COCKPIT_SECRET="$(openssl rand -hex 32)"
+export ASIDE_COCKPIT_ALLOWED_HOSTS="your-host.ts.net"
+export POKE_API_KEY="your-v2-key"
+node integrations/poke/serve.js --port 2040
+```
+
+Register `https://your-host.ts.net/mcp` and `ASIDE_COCKPIT_SECRET` at `poke.com/integrations/new`, then check `GET /health` (10 tools including `callback_reply`).
+
+### Quick local test (no Tailscale)
+
+```bash
+POKE_API_KEY="your-v2-key" node integrations/poke/serve.js --no-auth --port 2040
+npx poke@latest tunnel http://127.0.0.1:2040/mcp -n "Aside Cockpit"
+```
+
+### Remote Aside host (e.g. Linux driving a Windows VM or macOS Aside)
+
+Set `ASIDE_COCKPIT_HOST=<host-id>` so `aside-cockpit` runs on the host machine and forwards commands to the remote Aside instance without installing Node inside the guest VM.
+
+## CLI (`push` and `ask`)
+
+```bash
+POKE_API_KEY="your-v2-key" node integrations/poke/cli.js push --session <session_id> "Done: checked status."
+POKE_API_KEY="your-v2-key" node integrations/poke/cli.js ask --timeout 60 "Check whether my flight alert fired."
+```
+
+## Library Usage
+
+```js
+import { createPokeSlot } from 'aside-cockpit/poke';
+```
+
+## License
+
+MIT
