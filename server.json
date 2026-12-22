@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shinnamu/aside-cockpit",
+  "title": "aside-cockpit",
+  "description": "Timeout-safe MCP server for the Aside CLI over Streamable HTTP and stdio.",
+  "repository": {
+    "url": "https://github.com/shinnamu/aside-cockpit",
+    "source": "github"
+  },
+  "version": "0.1.12",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "aside-cockpit",
+      "version": "0.1.12",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ]
+    }
+  ]
+}
