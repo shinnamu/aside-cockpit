@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { DEFAULT_TIMEOUT_SEC, HARD_MAX_TIMEOUT_SEC } from './config.js';
 import { redactPublicOutput } from './log.js';
 export { z };
-export const VERSION = '0.1.12';
+export const VERSION = '0.1.13';
 export const TOOL_NAMES = [
     'exec',
     'browser_profiles',

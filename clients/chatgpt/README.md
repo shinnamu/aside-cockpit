@@ -1,12 +1,12 @@
 # <img src="https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png" width="24" height="24" align="absmiddle" alt="ChatGPT" /> <img src="https://images.ctfassets.net/kftzwdyauwt9/KKSjto3MtJguvsLQsM1Bp/1704a6937d22b1bb3cac38dc5f43f9df/dots-o.svg" width="24" height="24" align="absmiddle" alt="ChatGPT dots" /> ChatGPT & Dot Client Guide
 
-Connect **ChatGPT** (`chatgpt.com`) to a remote HTTP server using OAuth 2.1. ChatGPT registers itself via Dynamic Client Registration (DCR).
+Connect **ChatGPT** (web, desktop, and mobile apps) and **Dot** to a remote HTTP server using OAuth 2.1. ChatGPT registers itself via Dynamic Client Registration (DCR).
 
 ## Surfaces: ChatGPT vs Dot
 
 | Surface | How it connects | Notes |
 | --- | --- | --- |
-| **ChatGPT** (`chatgpt.com`) | Custom MCP server under **Plugins** (OAuth 2.1 + DCR) | Officially supports custom MCP servers on web. |
+| **ChatGPT** (`chatgpt.com`, desktop, mobile, Codex) | Custom MCP server added under **Plugins** on web (OAuth 2.1 + DCR) | Add and authorize on `chatgpt.com` web. Once connected, plugins work across ChatGPT web, desktop, mobile, and Codex depending on plan and mode (note: legacy Business/Edu Developer Mode docs still list MCP apps as web-only). |
 | **Dot** (ChatGPT dots) | Reuses plugins enabled on your ChatGPT account | No separate plugin setup inside Dot. OpenAI's Dots docs mention supported account plugins without explicitly documenting custom MCP servers, so verify with a read-only call first. |
 
 ## Requirements

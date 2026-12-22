@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.13
+
+- Added `ASIDE_COCKPIT_SPEED` (`--speed`) and `ASIDE_COCKPIT_INCOGNITO` (`--incognito`) pass-through flags in `src/config.ts` and `src/aside.ts` for Aside CLI `2.26.1222+`, alongside documentation for `--effort ultrabrowse` and `--agent` values (`antigravity`, `grok-bot`).
+- Audited all client surfaces against first-party docs: updated ChatGPT to web/desktop/mobile/Codex (added on web), added Claude mobile (iOS/Android), clarified official `aside mcp` (`--memory`, `--computer-use --app`, `--incognito`) as the default for same-machine local CLIs (Claude Code, Claude Desktop, Antigravity CLI, Codex CLI, Cursor), and listed Grok Bot alongside Grok.
+- Switched `tools/publish/dish.ts` and `tools/publish/RECIPE.md` to cumulative commits (`--parent-repo`, pushing `main` without `--force`) so public Git history accumulates verifiable release commits from `0.1.13` onward.
+
 ## 0.1.12
 
 - Shipped `ASIDE_COCKPIT_SESSION_SCOPE=owned` per-seat session ownership (`session-owners.json`), opt-in `slots.events` (`events/list`, `events/subscribe`, `events/unsubscribe`), and Pally `createPallyOnDone` completion push consistently across all release artifacts, and added `test/seat-ownership.test.ts` and `test/dot-events.test.ts` to `npm run test:unit`.

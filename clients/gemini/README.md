@@ -1,16 +1,16 @@
 # <img src="https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png" width="24" height="24" align="absmiddle" alt="Gemini" /> Gemini & Antigravity CLI Client Guide
 
-Connect **Gemini app / Gemini Agent** (web and mobile) over HTTPS with OAuth 2.1 + Dynamic Client Registration (DCR), or connect **Antigravity CLI** locally over `stdio` or remotely over Streamable HTTP.
+Connect **Gemini app / Gemini Agent** (web and mobile) over HTTPS with OAuth 2.1 + Dynamic Client Registration (DCR), or connect **Antigravity CLI** (`agy`) from a remote machine over Streamable HTTP.
 
 ## Surfaces & Eligibility
 
 | Surface | Transport | Auth | Where to configure |
 | --- | --- | --- | --- |
 | **Gemini app / Gemini Agent** (`gemini.google.com` + mobile) | Streamable HTTP (HTTPS) | OAuth 2.1 + DCR | `Settings → Connected Apps → Custom apps` (or `gemini.google.com/customize/connectors`) |
-| **Antigravity CLI** (`agy`) | Local `stdio` or remote Streamable HTTP | None (`stdio`) or Bearer / OAuth 2.1 | `agy mcp add` or `~/.gemini/config/mcp_config.json` |
+| **Antigravity CLI** (`agy`, remote host) | Remote Streamable HTTP (or optional local `stdio`) | Bearer / OAuth 2.1 | `agy mcp add` or `~/.gemini/config/mcp_config.json` |
 
-- **Gemini app / Gemini Agent eligibility:** Google requires a personal Google Account (18+) with **Keep Activity** turned on. Custom apps must be added on the web (`gemini.google.com`), and once connected they also work in the Gemini mobile app. Availability varies by account, region, and language (Google's help docs currently list US / English, while rollout is expanding; Gemini Agent on personal accounts rolls out starting with US 18+ Google AI Ultra, and Workspace Gemini agent supports MCP on Business/Enterprise plans).
-- **Antigravity CLI:** Google transitioned individual free and Google AI Pro/Ultra terminal users from the legacy CLI to **Antigravity CLI** in June 2026. Prefer local `stdio` when Antigravity CLI and Aside run on the same host.
+- **Gemini app / Gemini Agent eligibility:** Google requires a personal Google Account (18+) with **Keep Activity** turned on. Custom apps must be added on the web (`gemini.google.com`), and once connected they also work in the Gemini mobile app. Availability varies by account, region, and language (Google's help docs currently list English, while rollout is expanding; Gemini Agent on personal accounts rolls out starting with US 18+ Google AI Ultra, and Workspace Gemini agent supports MCP on Business/Enterprise plans).
+- **Antigravity CLI:** Google transitioned individual free and Google AI Pro/Ultra terminal users from the legacy CLI to **Antigravity CLI** in June 2026. On the **same machine** as Aside, prefer official `aside mcp` directly (`agy mcp add aside-browser -- aside mcp`, `agy mcp add aside-memory -- aside mcp --memory`, or `agy mcp add aside-computer-use -- aside mcp --computer-use`). Use `aside-cockpit` with `agy` when connecting remotely over HTTPS or when you specifically need `session_inspect`, `ASIDE_COCKPIT_MEMORY_DENY`, or `ASIDE_COCKPIT_SESSION_SCOPE=owned`.
 
 ## Requirements
 
@@ -87,22 +87,22 @@ Once connected in the Gemini web or mobile app, start with a quick read-only pro
 - Quick check: `"Use aside-cockpit to check the page title of example.com."` (or call `browser_profiles` if you included it in `ASIDE_COCKPIT_TOOLS`).
 - Long task: if `exec` returns `status: "running"` with `session_id`, ask Gemini to wait `poll_after_sec` and call `session_inspect({ session_id, wait_sec: 12 })` instead of calling `exec` again.
 
-## Option 2: Antigravity CLI
+## Option 2: Antigravity CLI (`agy`)
 
-### Local Stdio (Same Machine)
+### Remote Streamable HTTP (Different Machine)
 
-Register the server directly with `agy mcp add` (use `--` before the command because `--stdio` begins with `-`; stored in `~/.gemini/config/mcp_config.json`, or `<workspace>/.agents/mcp_config.json` per workspace):
-
-```bash
-agy mcp add aside-cockpit -- node /path/to/aside-cockpit/bin/aside-cockpit serve --stdio
-```
-
-### Remote Streamable HTTP
-
-If Antigravity CLI runs on a different machine from Aside, register your HTTPS endpoint with `agy mcp add` (flags must precede `<name>`) or edit `~/.gemini/config/mcp_config.json`:
+When running `aside-cockpit` for remote Antigravity CLI access, set `ASIDE_COCKPIT_AGENT="antigravity"` on the server and register the HTTPS endpoint with `agy mcp add` (flags must precede `<name>`):
 
 ```bash
 agy mcp add --header "Authorization: Bearer $ASIDE_COCKPIT_SECRET" aside-cockpit https://your-host.ts.net/aside-gemini/mcp
+```
+
+### Local Stdio (Optional Same-Machine Override)
+
+On the same machine, prefer official `aside mcp` directly (`agy mcp add aside-browser -- aside mcp`). Use `aside-cockpit serve --stdio` only if you want `session_inspect`, `idempotency_key`, `ASIDE_COCKPIT_MEMORY_DENY`, or `ASIDE_COCKPIT_SESSION_SCOPE=owned` (use `--` before `node` because `--stdio` begins with `-`):
+
+```bash
+agy mcp add aside-cockpit -- node /path/to/aside-cockpit/bin/aside-cockpit serve --stdio
 ```
 
 ## License

@@ -179,6 +179,8 @@ export function loadConfig(env = {}, overrides = {}) {
         permission,
         model: overrides.model ?? pick(env, 'ASIDE_COCKPIT_MODEL'),
         effort: overrides.effort ?? pick(env, 'ASIDE_COCKPIT_EFFORT'),
+        speed: overrides.speed ?? pick(env, 'ASIDE_COCKPIT_SPEED'),
+        incognito: overrides.incognito ?? parseBool(pick(env, 'ASIDE_COCKPIT_INCOGNITO'), false),
         agent: overrides.agent ?? pick(env, 'ASIDE_COCKPIT_AGENT'),
         account: overrides.account ?? pick(env, 'ASIDE_COCKPIT_ACCOUNT'),
         profile: overrides.profile ?? pick(env, 'ASIDE_COCKPIT_PROFILE'),

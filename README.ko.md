@@ -47,6 +47,8 @@ node bin/aside-cockpit serve --port 2040
 
 ### Stdio(로컬 클라이언트)
 
+Aside와 같은 기기에서 도는 로컬 클라이언트라면 공식 `aside mcp` 직결을 먼저 쓰세요(`aside mcp`로 `exec`·`repl`, `aside mcp --memory`로 읽기 전용 메모리·히스토리, `aside mcp --computer-use --app <앱>`으로 앱 단위 네이티브 제어). 로컬에서 `aside-cockpit serve --stdio`는 `session_inspect` 폴링, `idempotency_key` 중복 방지, `ASIDE_COCKPIT_MEMORY_DENY`, `ASIDE_COCKPIT_SESSION_SCOPE=owned`가 꼭 필요할 때만 사용합니다.
+
 ```bash
 node bin/aside-cockpit serve --stdio
 ```
@@ -84,11 +86,11 @@ node bin/aside-cockpit tools [--json]
 
 | 아이콘 | 클라이언트 | 사용 표면 | 완료 알림 | 연결 방식 | 안내(영문) |
 | :---: | --- | --- | :---: | --- | --- |
-| <img src="https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png" width="24" height="24" align="top" alt="ChatGPT" /> | **ChatGPT** | ChatGPT 웹 | 폴링(`slots.events` 선택) | ChatGPT 플러그인에 Streamable HTTP(OAuth 2.1 + DCR)로 추가하며, 클라우드 이벤트 트리거용 `slots.events`를 선택 연결할 수 있습니다. | [Setup](./clients/chatgpt/README.md) |
-| <img src="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c129d018a-BAS7lup1.png" width="24" height="24" align="top" alt="Claude" /> | **Claude** | `claude.ai` · Cowork · Desktop · Claude Code | 폴링 | 원격 커넥터는 Streamable HTTP(OAuth 2.1 + DCR), 로컬 Desktop·Claude Code는 `stdio`로 연결합니다. | [Setup](./clients/claude/README.md) |
-| <img src="https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png" width="24" height="24" align="top" alt="Gemini" /> | **Gemini** | Gemini 앱 / Gemini Agent · Antigravity CLI | 폴링 | 웹에서 커스텀 앱(HTTPS + OAuth 2.1 + DCR)으로 등록하면 모바일에서도 쓸 수 있고(계정·지역 제공 조건 적용), Antigravity CLI는 `agy mcp`로 로컬 `stdio`나 원격 HTTP를 연결합니다. | [Setup](./clients/gemini/README.md) |
+| <img src="https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png" width="24" height="24" align="top" alt="ChatGPT" /> | **ChatGPT** | ChatGPT 웹 · 데스크톱 · 모바일 | 폴링(`slots.events` 선택) | ChatGPT 플러그인에 Streamable HTTP(OAuth 2.1 + DCR)로 추가(웹에서 등록 후 플랜·모드에 따라 웹·데스크톱·모바일·Codex에서 사용), `slots.events` 선택 연결 가능. | [Setup](./clients/chatgpt/README.md) |
+| <img src="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c129d018a-BAS7lup1.png" width="24" height="24" align="top" alt="Claude" /> | **Claude** | `claude.ai` · 데스크톱 · 모바일 · Cowork · Claude Code | 폴링 | 원격 커넥터는 Streamable HTTP(OAuth 2.1 + DCR)로 계정에 저장되어 웹·데스크톱·모바일(iOS/Android)·Cowork·로그인한 Claude Code에 동기화됩니다. 같은 기기 로컬 Claude Code·Desktop은 공식 `aside mcp` 직결을 권장합니다. | [Setup](./clients/claude/README.md) |
+| <img src="https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png" width="24" height="24" align="top" alt="Gemini" /> | **Gemini** | Gemini 앱 / Gemini Agent · Antigravity CLI(원격) | 폴링 | 웹에서 커스텀 앱(HTTPS + OAuth 2.1 + DCR)으로 등록하면 모바일에서도 쓸 수 있고(계정·지역 제공 조건 적용), 원격 Antigravity CLI는 `agy mcp add`로 HTTP 연결합니다(같은 기기는 공식 `aside mcp` 권장). | [Setup](./clients/gemini/README.md) |
 
-표준 Streamable HTTP(Bearer·OAuth 2.1)나 로컬 `stdio`를 지원하는 다른 MCP 클라이언트(Grok, Grok Bot, Perplexity, Mistral Vibe, Manus, Cursor, Codex CLI, Raycast 등)도 별도 어댑터 없이 위의 [빠른 시작](#빠른-시작) 설정으로 바로 연결할 수 있습니다.
+표준 Streamable HTTP(Bearer·OAuth 2.1)나 로컬 `stdio`를 지원하는 다른 MCP 클라이언트(Grok, Grok Bot, Perplexity, Mistral Vibe, Manus, Cursor, Codex CLI, Raycast 등)도 별도 어댑터 없이 위의 [빠른 시작](#빠른-시작) 설정으로 바로 연결할 수 있습니다. Aside와 같은 기기에서 실행하는 로컬 CLI는 원격 HTTP나 `aside-cockpit`의 세션·메모리 격리 기능이 필요한 경우가 아니면 공식 `aside mcp` 직결이 기본입니다.
 
 서버는 기본 설정에서 최대 20초 동안 작업이 끝나기를 기다립니다. `running`이 돌아오면 세션 ID를 보관해두고 `poll_after_sec`에 지정된 초만큼 기다린 뒤 다시 확인합니다. 내장 완료 푸시는 Poke(`integrations/poke/serve.js`)와 Pally(`aside-cockpit/pally`의 `createPallyOnDone`)에서 쓸 수 있고, 코어에는 MCP Events 웹훅용 선택형 `slots.events` 훅이 들어 있습니다. [요청 흐름 보기](#동작-방식)
 
@@ -196,7 +198,8 @@ CLI 시작 시 읽는 설정입니다.
 | `ASIDE_COCKPIT_PERMISSION` | `guard` | Aside 실행 권한(`guard` 또는 `full-access`) |
 | `ASIDE_COCKPIT_HOST` | `local` | 대상 Aside 호스트 ID 또는 `local` |
 | `ASIDE_COCKPIT_ACCOUNT`, `ASIDE_COCKPIT_PROFILE` | 미설정 | 기본 Aside 계정 및 브라우저 프로필 ID |
-| `ASIDE_COCKPIT_MODEL`, `ASIDE_COCKPIT_EFFORT` | 미설정 | `exec`용 모델 및 추론 강도 지정 |
+| `ASIDE_COCKPIT_MODEL`, `ASIDE_COCKPIT_EFFORT`, `ASIDE_COCKPIT_SPEED` | 미설정 | `exec`용 모델, 추론 강도(예: `high`, `ultrabrowse`), 속도(`default`, `fast`, `ultrafast`) 지정 |
+| `ASIDE_COCKPIT_INCOGNITO` | `false` | `true`로 설정하면 `aside exec --incognito`(시크릿 창 비공개 실행) 전달 |
 | `ASIDE_COCKPIT_TIMEOUT_SEC`, `ASIDE_COCKPIT_MAX_TIMEOUT_SEC` | `20`, `45` | 개별 CLI `exec`/`resume` 호출의 동기 대기 시간과 상한(호출당 최대 `45`초; 기존 `session_id` 조회+이어가기는 단계가 합산될 수 있음) |
 | `ASIDE_COCKPIT_PORT`, `ASIDE_COCKPIT_BIND` | `2040`, `127.0.0.1` | HTTP 서버 포트와 바인드 주소 |
 | `ASIDE_COCKPIT_PATH` | `/mcp` | HTTP MCP 엔드포인트 경로(리버스 프록시용, 경로에 비밀값 금지) |
@@ -209,7 +212,7 @@ CLI 시작 시 읽는 설정입니다.
 | `ASIDE_COCKPIT_MEMORY_DENY` | `credentials,password,secret,token,tax,bank,iban,passport,visa,billing,invoice,payroll,finance` | `memory_search`·`memory_read`에서 차단할 민감 키워드 목록(정확한 토큰 일치 기준, 예: `taxes`는 `tax`와 불일치; 활성화 시 경로 없는 검색 결과도 제외; `none`으로 해제) |
 | `ASIDE_COCKPIT_TOOLS` | 미설정 | 쉼표로 구분된 MCP 도구 허용 목록(비어 있거나 알 수 없는 이름이면 시작 거부; 도구만 제한하며 세션 소유권은 제한하지 않음) |
 | `ASIDE_COCKPIT_SESSION_SCOPE` | `unrestricted` | `owned`로 설정하면 이 브리지가 만든 세션(`session-owners.json`)으로만 조회·목록·이어가기·중지 접근을 제한합니다. 브리지마다 별도의 `ASIDE_COCKPIT_STATE_DIR`을 사용하세요. |
-| `ASIDE_COCKPIT_AGENT` | 미설정 | 사이드바 출처 아이콘용 `aside exec --agent` 호출자 앱 이름(예: `muse`, `hermes`, `other`) |
+| `ASIDE_COCKPIT_AGENT` | 미설정 | 사이드바 출처 아이콘용 `aside exec --agent` 호출자 앱 이름(예: `claude-code`, `chatgpt`, `grok-bot`, `muse`, `antigravity`, `hermes`, `other`) |
 | `ASIDE_COCKPIT_PROMPT_PREFIX` | 미설정 | 들어오는 `exec` 프롬프트 앞에 붙일 태그(예: `[muse]`) |
 | `ASIDE_COCKPIT_WATCH_MS` | `10000` | 백그라운드 완료 감지 폴링 간격(ms) |
 | `ASIDE_COCKPIT_ASIDE_BIN` | `~/.local/bin/aside`(있으면), 없으면 `PATH`의 `aside` | `aside` CLI 바이너리 경로 |

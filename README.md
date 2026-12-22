@@ -47,6 +47,8 @@ node bin/aside-cockpit serve --port 2040
 
 ### Stdio (local clients)
 
+On the same machine as Aside, prefer official `aside mcp` directly (`aside mcp` for `exec` + `repl`, `aside mcp --memory` for read-only memory/history, `aside mcp --computer-use --app <app>` for scoped native app control). Use `aside-cockpit serve --stdio` locally only when you specifically want `session_inspect` polling, `idempotency_key` deduplication, `ASIDE_COCKPIT_MEMORY_DENY`, or `ASIDE_COCKPIT_SESSION_SCOPE=owned`:
+
 ```bash
 node bin/aside-cockpit serve --stdio
 ```
@@ -84,11 +86,11 @@ node bin/aside-cockpit tools [--json]
 
 | Icon | Client | Surfaces | Completion | How it connects | Guide |
 | :---: | --- | --- | :---: | --- | --- |
-| <img src="https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png" width="24" height="24" align="top" alt="ChatGPT" /> | **ChatGPT** | ChatGPT web | Poll (`slots.events` opt-in) | Streamable HTTP (OAuth 2.1 + DCR) in ChatGPT Plugins, with optional `slots.events` for cloud event triggers. | [Setup](./clients/chatgpt/README.md) |
-| <img src="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c129d018a-BAS7lup1.png" width="24" height="24" align="top" alt="Claude" /> | **Claude** | `claude.ai` · Cowork · Desktop · Claude Code | Poll | Streamable HTTP (OAuth 2.1 + DCR) for remote connectors, or local `stdio` on Desktop and Claude Code. | [Setup](./clients/claude/README.md) |
-| <img src="https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png" width="24" height="24" align="top" alt="Gemini" /> | **Gemini** | Gemini app / Gemini Agent · Antigravity CLI | Poll | Streamable HTTP (HTTPS + OAuth 2.1 + DCR) as a Custom app on web/mobile (account and regional eligibility apply), or local `stdio` / remote HTTP via `agy mcp` in Antigravity CLI. | [Setup](./clients/gemini/README.md) |
+| <img src="https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png" width="24" height="24" align="top" alt="ChatGPT" /> | **ChatGPT** | ChatGPT web · desktop · mobile | Poll (`slots.events` opt-in) | Streamable HTTP (OAuth 2.1 + DCR) in ChatGPT Plugins (add on web; available across web, desktop, mobile, and Codex depending on plan/mode), with optional `slots.events`. | [Setup](./clients/chatgpt/README.md) |
+| <img src="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c129d018a-BAS7lup1.png" width="24" height="24" align="top" alt="Claude" /> | **Claude** | `claude.ai` · desktop · mobile · Cowork · Claude Code | Poll | Streamable HTTP (OAuth 2.1 + DCR) for remote connectors synced across web, desktop, mobile (iOS/Android), Cowork, and signed-in Claude Code. On the same machine, prefer official `aside mcp` for local Claude Code / Desktop. | [Setup](./clients/claude/README.md) |
+| <img src="https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png" width="24" height="24" align="top" alt="Gemini" /> | **Gemini** | Gemini app / Gemini Agent · Antigravity CLI (remote) | Poll | Streamable HTTP (HTTPS + OAuth 2.1 + DCR) as a Custom app on web/mobile (account and regional eligibility apply), or remote HTTP via `agy mcp add` in Antigravity CLI (prefer official `aside mcp` on the same machine). | [Setup](./clients/gemini/README.md) |
 
-Any other MCP client that supports Streamable HTTP (Bearer or OAuth 2.1) or local `stdio` (such as Grok, Grok Bot, Perplexity, Mistral Vibe, Manus, Cursor, Codex CLI, or Raycast) works with the [Quick Start](#quick-start) setup above without a separate adapter.
+Any other MCP client that supports Streamable HTTP (Bearer or OAuth 2.1) or local `stdio` (such as Grok, Grok Bot, Perplexity, Mistral Vibe, Manus, Cursor, Codex CLI, or Raycast) works with the [Quick Start](#quick-start) setup above without a separate adapter. For local CLIs running on the same machine as Aside, prefer official `aside mcp` directly unless you need remote HTTP or `aside-cockpit`'s session/memory guards.
 
 By default, the server waits up to 20 seconds for a task. If it returns `running`, keep the session ID and wait `poll_after_sec` seconds before checking again. Built-in completion push is available for Poke (`integrations/poke/serve.js`) and Pally (`createPallyOnDone` in `aside-cockpit/pally`); core also exposes an opt-in `slots.events` hook for MCP Events webhooks. [See the request sequence](#how-it-works).
 
@@ -196,7 +198,8 @@ The CLI reads these settings at startup:
 | `ASIDE_COCKPIT_PERMISSION` | `guard` | Aside execution permission (`guard` or `full-access`) |
 | `ASIDE_COCKPIT_HOST` | `local` | Target Aside host id or `local` |
 | `ASIDE_COCKPIT_ACCOUNT`, `ASIDE_COCKPIT_PROFILE` | unset | Default Aside account and browser profile id |
-| `ASIDE_COCKPIT_MODEL`, `ASIDE_COCKPIT_EFFORT` | unset | Optional model and effort overrides for `exec` |
+| `ASIDE_COCKPIT_MODEL`, `ASIDE_COCKPIT_EFFORT`, `ASIDE_COCKPIT_SPEED` | unset | Optional model, effort (e.g. `high`, `ultrabrowse`), and speed (`default`, `fast`, `ultrafast`) overrides for `exec` |
+| `ASIDE_COCKPIT_INCOGNITO` | `false` | Set to `true` to pass `--incognito` to `aside exec` (private incognito browser window) |
 | `ASIDE_COCKPIT_TIMEOUT_SEC`, `ASIDE_COCKPIT_MAX_TIMEOUT_SEC` | `20`, `45` | Per-call sync wait before backgrounding and hard cap (max `45`s per CLI exec/resume call; multi-step `session_id` inspect + resume/queue can take longer) |
 | `ASIDE_COCKPIT_PORT`, `ASIDE_COCKPIT_BIND` | `2040`, `127.0.0.1` | HTTP server listen port and bind address |
 | `ASIDE_COCKPIT_PATH` | `/mcp` | HTTP MCP endpoint path (optional reverse-proxy path; never pass secrets in URL paths) |
@@ -209,7 +212,7 @@ The CLI reads these settings at startup:
 | `ASIDE_COCKPIT_MEMORY_DENY` | `credentials,password,secret,token,tax,bank,iban,passport,visa,billing,invoice,payroll,finance` | Sensitive keywords blocked from `memory_search` and `memory_read` using exact token matching (e.g. `taxes` does not match `tax`; pathless search hits are dropped while active; set `none` to clear) |
 | `ASIDE_COCKPIT_TOOLS` | unset | Optional comma-separated MCP tool allowlist; fails closed if empty or unknown (restricts tools only, not session ownership) |
 | `ASIDE_COCKPIT_SESSION_SCOPE` | `unrestricted` | Set to `owned` to restrict session inspection, listing, resume, and stop to sessions created by this bridge (`session-owners.json`). Use a dedicated `ASIDE_COCKPIT_STATE_DIR` per bridge. |
-| `ASIDE_COCKPIT_AGENT` | unset | Optional caller app passed to `aside exec --agent` (e.g. `muse`, `hermes`, `other`) |
+| `ASIDE_COCKPIT_AGENT` | unset | Optional caller app passed to `aside exec --agent` (e.g. `claude-code`, `chatgpt`, `grok-bot`, `muse`, `antigravity`, `hermes`, `other`) |
 | `ASIDE_COCKPIT_PROMPT_PREFIX` | unset | Optional tag prepended to inbound `exec` prompts (e.g. `[muse]`) |
 | `ASIDE_COCKPIT_WATCH_MS` | `10000` | Background sweep polling interval in milliseconds |
 | `ASIDE_COCKPIT_ASIDE_BIN` | `~/.local/bin/aside` if present, otherwise `aside` on `PATH` | Path to the `aside` CLI binary |

@@ -669,7 +669,7 @@ async function withAuthorizedMcpSession(opts, fn) {
             params: {
                 protocolVersion: DEFAULT_MCP_PROTOCOL_VERSION,
                 capabilities: {},
-                clientInfo: { name: 'aside-cockpit-pally', version: '0.1.12' },
+                clientInfo: { name: 'aside-cockpit-pally', version: '0.1.13' },
             },
             fetchFn: opts.fetchFn,
             id: 1,

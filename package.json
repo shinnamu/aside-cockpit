@@ -1,6 +1,6 @@
 {
   "name": "aside-cockpit",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "mcpName": "io.github.shinnamu/aside-cockpit",
   "license": "MIT",
   "description": "Timeout-safe MCP server for long-running Aside CLI tasks over Streamable HTTP and stdio",

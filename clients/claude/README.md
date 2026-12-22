@@ -1,14 +1,14 @@
 # <img src="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c129d018a-BAS7lup1.png" width="24" height="24" align="absmiddle" alt="Claude" /> <img src="https://claude.com/static/duet/app-icon.svg" width="24" height="24" align="absmiddle" alt="Claude Duet" /> Claude & Duet Client Guide
 
-Use [stdio](#local-stdio-claude-desktop--claude-code) if Claude runs on the same machine as Aside. For remote web, mobile, and **Claude Duet** chats, follow the OAuth 2.1 HTTP setup below.
+For **Claude** web, desktop, mobile (iOS/Android), Cowork, and **Claude Duet**, connect over HTTPS with OAuth 2.1 below. If **Claude Desktop** or **Claude Code** runs on the same machine as Aside, prefer official `aside mcp` directly (`aside mcp`, `aside mcp --memory`, `aside mcp --computer-use`) and use [local `stdio`](#local-stdio-optional-same-machine-override) only if you specifically want `aside-cockpit`'s `session_inspect`, `idempotency_key`, `ASIDE_COCKPIT_MEMORY_DENY`, or `ASIDE_COCKPIT_SESSION_SCOPE=owned`.
 
 ## Surfaces: Claude vs Claude Duet vs Local
 
 | Surface | Transport | Where to configure |
 | --- | --- | --- |
-| **Claude** (`claude.ai`, Cowork, Claude Desktop) | Streamable HTTP (OAuth 2.1 + DCR) | **Customize → Connectors** (or **My plugins → Add → Add custom connector**) |
-| **Claude Duet** (`claude.ai/duet`, iOS/Android/Mac) | Inherits remote custom connectors from your Claude account | Add the connector in Claude above; no separate setup inside Duet. Regional rollout applies (not yet available in EEA/UK/Switzerland), and Anthropic's custom connector guide currently lists Claude, Cowork, and Claude Desktop. |
-| **Claude Desktop / Claude Code** (local) | `stdio` | Local MCP config (`mcpServers`); no HTTP or OAuth needed |
+| **Claude** (`claude.ai`, Desktop, Mobile iOS/Android, Cowork, signed-in Claude Code) | Streamable HTTP (OAuth 2.1 + DCR) | **Customize → Connectors** (or **My plugins → Add → Add custom connector**); saved to your account and available across web, desktop, mobile, Cowork, and signed-in Claude Code |
+| **Claude Duet** (`claude.ai/duet`, iOS/Android/Mac) | Inherits remote custom connectors from your Claude account | Add the connector in Claude above; no separate setup inside Duet. Regional rollout applies (not yet available in EEA/UK/Switzerland), and some connectors have limited features in Duet. |
+| **Claude Desktop / Claude Code** (same machine) | Official `aside mcp` (`stdio`) by default; optional `aside-cockpit serve --stdio` | Prefer official `aside mcp` directly; use `aside-cockpit` local `stdio` only when you need session polling or memory/session guards |
 
 ## Requirements
 
@@ -81,9 +81,9 @@ curl -sS https://your-host.ts.net/.well-known/oauth-protected-resource/aside-cla
 4. Click **Connect**, enter `ASIDE_COCKPIT_SECRET` on the consent page, and click **Approve**.
 5. If **Claude Duet** is enabled on your account, it uses the connectors added to your Claude account automatically; test with a read-only call first.
 
-### Local Stdio (Claude Desktop / Claude Code)
+### Local Stdio (Optional Same-Machine Override)
 
-If Claude runs on the same machine as Aside, `stdio` requires no HTTP or OAuth setup:
+On the same machine as Aside, official `aside mcp` (`aside mcp`, `aside mcp --memory`, `aside mcp --computer-use`) is the recommended default because it includes `repl` with zero extra bridge. Use `aside-cockpit serve --stdio` locally only when you specifically need `session_inspect`, `idempotency_key`, `ASIDE_COCKPIT_MEMORY_DENY`, or `ASIDE_COCKPIT_SESSION_SCOPE=owned`:
 
 ```json
 {

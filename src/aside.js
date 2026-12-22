@@ -773,6 +773,10 @@ export function createAside(deps) {
             cmdArgs.push('--model', config.model);
         if (config.effort)
             cmdArgs.push('--effort', config.effort);
+        if (config.speed)
+            cmdArgs.push('--speed', config.speed);
+        if (config.incognito)
+            cmdArgs.push('--incognito');
         if (config.agent)
             cmdArgs.push('--agent', config.agent);
         if (config.account)

@@ -7,12 +7,12 @@
     "url": "https://github.com/shinnamu/aside-cockpit",
     "source": "github"
   },
-  "version": "0.1.12",
+  "version": "0.1.13",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "aside-cockpit",
-      "version": "0.1.12",
+      "version": "0.1.13",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
