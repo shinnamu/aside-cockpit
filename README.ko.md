@@ -18,7 +18,7 @@
 
 원격 클라이언트에는 Streamable HTTP로, 같은 기기에서는 stdio로 실행합니다. [클라이언트 고르기](#클라이언트) · [도구 아홉 개 보기](#도구)
 
-Aside의 공식 제품이 아닌 개인 프로젝트입니다. 공개 배포본에는 테스트를 거친 TypeScript 프로젝트에서 내보낸 JavaScript 핵심 모듈 열 개와 런타임 의존성 세 개가 포함됩니다. 따로 빌드할 필요는 없습니다.
+Aside의 공식 제품이 아닌 개인 프로젝트입니다. 공개 배포본에는 테스트를 거친 TypeScript 프로젝트에서 내보낸 JavaScript 핵심 모듈 열 개와 런타임 의존성 세 개가 들어 있습니다. 따로 빌드할 필요는 없습니다.
 
 ## 빠른 시작
 
@@ -99,7 +99,7 @@ node bin/aside-cockpit tools [--json]
 - 실행 권한: 기본값은 `guard`이며, 읽기 전용 모드가 아닙니다. `exec`는 로그인된 사이트의 데이터를 바꿀 수 있습니다. 새 작업 실행을 막으려면 `ASIDE_COCKPIT_TOOLS`에서 `exec`를 빼고, 브리지가 만든 세션만 다루려면 별도 상태 디렉터리와 함께 `ASIDE_COCKPIT_SESSION_SCOPE=owned`를 설정하세요. `full-access`는 신뢰하는 클라이언트에만 사용합니다.
 - HTTP: CLI와 `startHttp` 라이브러리 모두 `Host`와 `Origin` 헤더를 검사하고(`ASIDE_COCKPIT_ALLOWED_HOSTS`가 비어 있으면 거부), loopback `--no-auth`가 아니면 32자 이상의 `ASIDE_COCKPIT_SECRET` 인증을 요구합니다. OAuth 2.1을 켜도 사용자 동의를 확인하려면 `ASIDE_COCKPIT_SECRET`이 필요합니다. URL에는 비밀값을 넣지 않습니다.
 - 메모리와 도구 범위: `memory_search`와 `memory_read`는 기본으로 꺼져 있습니다. 켜면 `ASIDE_COCKPIT_MEMORY_DENY`가 정확한 토큰 일치 방식으로 민감 경로를 차단하고(예: `tax`는 `tax-2026.md`와 `tax/notes.md`를 막지만 `taxes.md`는 일치하지 않음), 경로가 없는 검색 결과는 버립니다. `ASIDE_COCKPIT_TOOLS`는 호출 가능한 도구만 제한하며 세션 소유권은 제한하지 않으므로, 세션 격리가 필요하면 `ASIDE_COCKPIT_SESSION_SCOPE=owned`를 함께 설정하세요.
-- 세션 기록: `inflight.json`에는 실행 메타데이터, SHA-256 프롬프트 해시, 정제된 오류 메시지·코드만 저장하며 원본 프롬프트나 답변은 남기지 않습니다. Aside 자체의 세션 기록은 별도로 관리됩니다.
+- 세션 기록: `inflight.json`에는 실행 메타데이터, SHA-256 프롬프트 해시, 정제된 오류 메시지·코드만 저장하며 원본 프롬프트나 답변은 남기지 않습니다. Aside 자체 세션 기록은 Aside가 따로 관리합니다.
 
 프록시 헤더, 자식 프로세스 설정, OAuth 2.1 세부 사항과 취약점을 비공개로 제보하는 방법은 [SECURITY.md](./SECURITY.md)를 참고하세요.
 
@@ -145,7 +145,7 @@ session_inspect({ "session_id": "sess_...", "offset": 0, "max_chars": 16000 })
 - 숨겨진 지시 없음: 코어는 클라이언트에 별도 행동 지시를 넣지 않습니다. CLI 위에 시간 제한, 재시도 처리, 세션 제어만 얹습니다.
 - 엄격한 스키마: 핵심 도구 아홉 개 모두 알 수 없는 인자를 거부합니다(`additionalProperties: false`). 도구 실행 전 거부된 호출에 대해 HTTP 로그는 인자 값 대신 도구 이름, 인자 키, 정제된 오류 메타데이터를 기록합니다.
 - 단일 호스트: 프로세스당 `ASIDE_COCKPIT_HOST` 하나만 다룹니다(기본값 `local`). 장애가 나도 다른 호스트로 자동 전환하지 않습니다.
-- 폴링, 시간 상한과 동시성: `timeout_sec`(기본 `20`, 최대 `45`)은 개별 `aside exec` 또는 `session resume` CLI 호출의 대기 상한입니다. 기존 `session_id`를 이어갈 때는 사전 `session inspect`(최대 `15`초)와 필요 시 `queue`/`steer` 전환(최대 `15`초)이 추가되므로 전체 응답 시간은 `45`초를 넘길 수 있습니다. `onDone`은 `ASIDE_COCKPIT_WATCH_MS`(기본 `10000`ms) 간격으로 완료된 백그라운드 세션을 감지하며, 폴링 전용 HTTP·`stdio`에서도 `session_inspect` 시 종료 상태를 반영하고 오래된 기록을 자동 정리합니다. HTTP는 전체 동시 요청 수(`maxInflight`, 기본 `16`)를 제한하며, `exec`에만 적용되는 별도 상한은 없습니다. `idempotency_key`는 새 `exec` 시작의 중복만 막으며, `session_id`가 포함된 호출은 바로 `queue`, `steer`, `resume`으로 이어집니다.
+- 폴링, 시간 상한과 동시성: `timeout_sec`(기본 `20`, 최대 `45`)은 개별 `aside exec` 또는 `session resume` CLI 호출의 대기 상한입니다. 기존 `session_id`를 이어갈 때는 사전 `session inspect`(최대 `15`초)와 필요 시 `queue`/`steer` 전환(최대 `15`초)이 붙어 전체 응답 시간은 `45`초를 넘길 수 있습니다. `onDone`은 `ASIDE_COCKPIT_WATCH_MS`(기본 `10000`ms) 간격으로 완료된 백그라운드 세션을 감지하며, 폴링 전용 HTTP·`stdio`에서도 `session_inspect` 시 종료 상태를 반영하고 오래된 기록을 자동 정리합니다. HTTP는 전체 동시 요청 수(`maxInflight`, 기본 `16`)를 제한하며, `exec`에만 적용되는 별도 상한은 없습니다. `idempotency_key`는 새 `exec` 시작의 중복만 막으며, `session_id`가 포함된 호출은 바로 `queue`, `steer`, `resume`으로 이어집니다.
 
 ## 구조
 

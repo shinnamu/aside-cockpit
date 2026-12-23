@@ -18,7 +18,7 @@ with      exec → running + session_id
 
 Run the server over Streamable HTTP for a remote client or over stdio on the same machine. [Choose a client](#clients) or [see the nine tools](#tools).
 
-This is an unofficial project, not an Aside product. The public distribution contains ten JavaScript core modules and three runtime dependencies, exported from a tested TypeScript project. No build step is required.
+This is an unofficial project, not an Aside product. The public distribution contains ten JavaScript core modules and three runtime dependencies, exported from a tested TypeScript project. It needs no build step.
 
 ## Quick Start
 
@@ -47,7 +47,7 @@ node bin/aside-cockpit serve --port 2040
 
 ### Stdio (local clients)
 
-On the same machine as Aside, prefer official `aside mcp` directly (`aside mcp` for `exec` + `repl`, `aside mcp --memory` for read-only memory/history, `aside mcp --computer-use --app <app>` for scoped native app control). Use `aside-cockpit serve --stdio` locally only when you specifically want `session_inspect` polling, `idempotency_key` deduplication, `ASIDE_COCKPIT_MEMORY_DENY`, or `ASIDE_COCKPIT_SESSION_SCOPE=owned`:
+On the same machine as Aside, prefer official `aside mcp` directly (`aside mcp` for `exec` + `repl`, `aside mcp --memory` for read-only memory/history, `aside mcp --computer-use --app <app>` for scoped native app control). Use `aside-cockpit serve --stdio` locally when you need `session_inspect` polling, `idempotency_key` deduplication, `ASIDE_COCKPIT_MEMORY_DENY`, or `ASIDE_COCKPIT_SESSION_SCOPE=owned`:
 
 ```bash
 node bin/aside-cockpit serve --stdio
@@ -92,13 +92,13 @@ node bin/aside-cockpit tools [--json]
 
 Any other MCP client that supports Streamable HTTP (Bearer or OAuth 2.1) or local `stdio` (such as Grok, Grok Bot, Perplexity, Mistral Vibe, Manus, Cursor, Codex CLI, or Raycast) works with the [Quick Start](#quick-start) setup above without a separate adapter. For local CLIs running on the same machine as Aside, prefer official `aside mcp` directly unless you need remote HTTP or `aside-cockpit`'s session/memory guards.
 
-By default, the server waits up to 20 seconds for a task. If it returns `running`, keep the session ID and wait `poll_after_sec` seconds before checking again. Built-in completion push is available for Poke (`integrations/poke/serve.js`) and Pally (`createPallyOnDone` in `aside-cockpit/pally`); core also exposes an opt-in `slots.events` hook for MCP Events webhooks. [See the request sequence](#how-it-works).
+By default, the server waits up to 20 seconds for a task. If it returns `running`, keep the session ID and wait `poll_after_sec` seconds before checking again. Built-in completion push is available for Poke (`integrations/poke/serve.js`) and Pally (`createPallyOnDone` in `aside-cockpit/pally`); core exposes an opt-in `slots.events` hook for MCP Events webhooks. [See the request sequence](#how-it-works).
 
 ## Safety Defaults
 
 - Execution: `guard` is the default, not a read-only mode. `exec` can change data on signed-in sites. Omit it from `ASIDE_COCKPIT_TOOLS` to prevent new tasks, and set `ASIDE_COCKPIT_SESSION_SCOPE=owned` with a dedicated state directory to isolate a bridge to its own sessions. Reserve `full-access` for trusted clients.
-- HTTP: Both the CLI and `startHttp` validate `Host` and `Origin` headers (failing closed when `ASIDE_COCKPIT_ALLOWED_HOSTS` is empty) and require authentication (`ASIDE_COCKPIT_SECRET` >= 32 chars) unless `--no-auth` is set on loopback. OAuth 2.1 still requires `ASIDE_COCKPIT_SECRET` for consent. Never put secrets in URLs.
-- Memory and tools: `memory_search` and `memory_read` are disabled by default. When enabled, `ASIDE_COCKPIT_MEMORY_DENY` blocks sensitive paths using exact token matching (for example, `tax` blocks `tax-2026.md` and `tax/notes.md`, but not `taxes.md`) and drops pathless search hits. Restricting `ASIDE_COCKPIT_TOOLS` limits callable tools, not session ownership; pair it with `ASIDE_COCKPIT_SESSION_SCOPE=owned` to scope sessions.
+- HTTP: Both the CLI and `startHttp` validate `Host` and `Origin` headers (failing closed when `ASIDE_COCKPIT_ALLOWED_HOSTS` is empty) and require authentication (`ASIDE_COCKPIT_SECRET` >= 32 chars) unless you pass `--no-auth` on loopback. OAuth 2.1 requires `ASIDE_COCKPIT_SECRET` for consent. Never put secrets in URLs.
+- Memory and tools: `memory_search` and `memory_read` stay off by default. When enabled, `ASIDE_COCKPIT_MEMORY_DENY` blocks sensitive paths using exact token matching (for example, `tax` blocks `tax-2026.md` and `tax/notes.md`, but not `taxes.md`) and drops pathless search hits. Restricting `ASIDE_COCKPIT_TOOLS` limits callable tools, not session ownership; pair it with `ASIDE_COCKPIT_SESSION_SCOPE=owned` to scope sessions.
 - Session data: `inflight.json` stores run metadata, SHA-256 prompt hashes, and sanitized error messages/codes, never raw prompts or answers. Aside manages its own session history separately.
 
 See [SECURITY.md](./SECURITY.md) for proxy headers, child process settings, OAuth 2.1, and private vulnerability reporting.
