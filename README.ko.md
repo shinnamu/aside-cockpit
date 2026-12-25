@@ -81,6 +81,8 @@ node bin/aside-cockpit tools [--json]
 | <img src="https://pally.com/brand/app-icon.png?v=2" width="24" height="24" align="top" alt="Pally" /> | **Pally** | Pally 채팅 · 발신 CLI | 푸시(`onDone`) | 인바운드 Streamable HTTP(Bearer 또는 OAuth 2.1)에 `createPallyOnDone` 완료 푸시와 Pally 발신용 OAuth 2.1 CLI를 함께 제공합니다. | [Setup](./clients/pally/README.md) · [CLI](./integrations/pally/README.md) |
 | <img src="https://images.ctfassets.net/kftzwdyauwt9/KKSjto3MtJguvsLQsM1Bp/1704a6937d22b1bb3cac38dc5f43f9df/dots-o.svg" width="24" height="24" align="top" alt="ChatGPT dots" /> | **ChatGPT dots** | ChatGPT dots | 폴링(`slots.events` 선택) | ChatGPT 계정에 연결한 플러그인을 공유합니다(읽기 전용 호출로 먼저 확인). 코어에 MCP Events 웹훅용 선택형 `slots.events`가 들어 있습니다. | [Setup](./clients/chatgpt/README.md) |
 | <img src="https://claude.com/static/duet/app-icon.svg" width="24" height="24" align="top" alt="Claude Duet" /> | **Claude Duet** | `claude.ai/duet` · iOS / Android / Mac | 폴링 | Claude 계정에 추가한 원격 커스텀 커넥터를 그대로 이어받습니다(지역별 제공 범위 적용). | [Setup](./clients/claude/README.md) |
+| <img src="https://grok.com/images/apple-touch-icon.png" width="24" height="24" align="top" alt="Grok Bot" /> | **Grok Bot** | Grok Bot · `grok.com` | 폴링 | Streamable HTTP(Bearer). `grok.com`과 Grok Bot 플러그인에 Custom MCP로 등록하고, 같은 세션 ID로 `session_inspect`를 조회합니다. | [Setup](./clients/grok/README.md) |
+| <img src="https://www.sauna.ai/apple-touch-icon.png" width="24" height="24" align="top" alt="Sauna" /> | **Sauna** | `app.sauna.ai` · Slack / iMessage | 폴링 | Streamable HTTP(OAuth 2.1 + DCR). Sauna Connections에서 연결하고, 같은 세션 ID로 `session_inspect`를 조회합니다. | [Setup](./clients/sauna/README.md) |
 
 ### 범용 AI 앱·CLI
 
@@ -90,7 +92,7 @@ node bin/aside-cockpit tools [--json]
 | <img src="https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/c129d018a-BAS7lup1.png" width="24" height="24" align="top" alt="Claude" /> | **Claude** | `claude.ai` · 데스크톱 · 모바일 · Cowork · Claude Code | 폴링 | 원격 커넥터는 Streamable HTTP(OAuth 2.1 + DCR)로 계정에 저장되어 웹·데스크톱·모바일(iOS/Android)·Cowork·로그인한 Claude Code에 동기화됩니다. 같은 기기 로컬 Claude Code·Desktop은 공식 `aside mcp` 직결을 권장합니다. | [Setup](./clients/claude/README.md) |
 | <img src="https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png" width="24" height="24" align="top" alt="Gemini" /> | **Gemini** | Gemini 앱 / Gemini Agent · Antigravity CLI(원격) | 폴링 | 웹에서 커스텀 앱(HTTPS + OAuth 2.1 + DCR)으로 등록하면 모바일에서도 쓸 수 있고(계정·지역 제공 조건 적용), 원격 Antigravity CLI는 `agy mcp add`로 HTTP 연결합니다(같은 기기는 공식 `aside mcp` 권장). | [Setup](./clients/gemini/README.md) |
 
-표준 Streamable HTTP(Bearer·OAuth 2.1)나 로컬 `stdio`를 지원하는 다른 MCP 클라이언트(Grok, Grok Bot, Perplexity, Mistral Vibe, Manus, Cursor, Codex CLI, Raycast 등)도 별도 어댑터 없이 위의 [빠른 시작](#빠른-시작) 설정으로 바로 연결할 수 있습니다. Aside와 같은 기기에서 실행하는 로컬 CLI는 원격 HTTP나 `aside-cockpit`의 세션·메모리 격리 기능이 필요한 경우가 아니면 공식 `aside mcp` 직결이 기본입니다.
+표준 Streamable HTTP(Bearer·OAuth 2.1)나 로컬 `stdio`를 지원하는 다른 MCP 클라이언트(Perplexity, Mistral Vibe, Manus, Cursor, Codex CLI, Raycast 등)도 별도 어댑터 없이 위의 [빠른 시작](#빠른-시작) 설정으로 바로 연결할 수 있습니다. Aside와 같은 기기에서 실행하는 로컬 CLI는 원격 HTTP나 `aside-cockpit`의 세션·메모리 격리 기능이 필요한 경우가 아니면 공식 `aside mcp` 직결이 기본입니다.
 
 서버는 기본 설정에서 최대 20초 동안 작업이 끝나기를 기다립니다. `running`이 돌아오면 세션 ID를 보관해두고 `poll_after_sec`에 지정된 초만큼 기다린 뒤 다시 확인합니다. 내장 완료 푸시는 Poke(`integrations/poke/serve.ts`)와 Pally(`aside-cockpit/pally`의 `createPallyOnDone`)에서 쓸 수 있고, 코어에는 MCP Events 웹훅용 선택형 `slots.events` 훅이 들어 있습니다. [요청 흐름 보기](#동작-방식)
 
