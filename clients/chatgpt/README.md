@@ -1,13 +1,13 @@
-# <img src="https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png" width="24" height="24" align="absmiddle" alt="ChatGPT" /> <img src="https://images.ctfassets.net/kftzwdyauwt9/KKSjto3MtJguvsLQsM1Bp/1704a6937d22b1bb3cac38dc5f43f9df/dots-o.svg" width="24" height="24" align="absmiddle" alt="ChatGPT dots" /> ChatGPT & Dot Client Guide
+# <img src="https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png" width="24" height="24" align="absmiddle" alt="ChatGPT" /> <img src="https://images.ctfassets.net/kftzwdyauwt9/KKSjto3MtJguvsLQsM1Bp/1704a6937d22b1bb3cac38dc5f43f9df/dots-o.svg" width="24" height="24" align="absmiddle" alt="ChatGPT dots" /> ChatGPT & ChatGPT dots Client Guide
 
-Connect **ChatGPT** (web, desktop, and mobile apps) and **Dot** to a remote HTTP server using OAuth 2.1. ChatGPT registers itself via Dynamic Client Registration (DCR).
+Connect **ChatGPT** (web, desktop, and mobile apps) and **ChatGPT dots** (ChatGPT, Slack, iMessage / RCS) to a remote HTTP server using OAuth 2.1. ChatGPT registers itself via Dynamic Client Registration (DCR).
 
-## Surfaces: ChatGPT vs Dot
+## Surfaces: ChatGPT vs ChatGPT dots
 
 | Surface | How it connects | Notes |
 | --- | --- | --- |
 | **ChatGPT** (`chatgpt.com`, desktop, mobile, Codex) | Custom MCP server added under **Plugins** on web (OAuth 2.1 + DCR) | Add and authorize on `chatgpt.com` web. Once connected, plugins work across ChatGPT web, desktop, mobile, and Codex depending on plan and mode (note: legacy Business/Edu Developer Mode docs still list MCP apps as web-only). |
-| **Dot** (ChatGPT dots) | Reuses plugins enabled on your ChatGPT account | No separate plugin setup inside Dot. OpenAI's Dots docs mention supported account plugins without explicitly documenting custom MCP servers, so verify with a read-only call first. |
+| **ChatGPT dots** (ChatGPT, Slack, iMessage / RCS) | Reuses plugins enabled on your ChatGPT account | No separate plugin setup inside dots. OpenAI's dots docs mention supported account plugins without explicitly documenting custom MCP servers, so verify with a read-only call first. |
 
 ## Requirements
 
@@ -70,13 +70,13 @@ curl -sS https://your-host.ts.net/.well-known/oauth-authorization-server/aside-c
 curl -sS https://your-host.ts.net/.well-known/oauth-protected-resource/aside-chatgpt
 ```
 
-## Connect in ChatGPT & Verify in Dot
+## Connect in ChatGPT & Verify in ChatGPT dots
 
 1. Enable developer mode on `chatgpt.com`, then open **Plugins → Add → Add custom MCP server** (manage existing connectors under **Settings → Plugins**).
 2. Enter the MCP Server URL (`https://your-host.ts.net/aside-chatgpt/mcp` or `https://your-host.ts.net/mcp`).
 3. Choose **OAuth** and **Dynamic Client Registration (DCR)**. Create the plugin, then select **Connect**.
 4. When redirected to the `aside-cockpit` consent page, enter `ASIDE_COCKPIT_SECRET` and click **Approve**.
-5. If you use **Dot**, open your Dot thread and test a read-only tool call first (for example, `memory_search` if enabled, or `session_inspect`) to confirm your account's Dot can reach the plugin.
+5. If you use **ChatGPT dots**, open your dot thread and test a read-only tool call first (for example, `memory_search` if enabled, or `session_inspect`) to confirm your account's dot can reach the plugin.
 
 ## Round-Trip Pattern & Optional MCP Events
 
@@ -92,7 +92,7 @@ Standard polling above is the verified default path. Core `aside-cockpit` also e
 
 1. Attach a custom `EventsSlot` and `onDone` hook when launching `startHttp` / `runCli`, emitting only opaque `{ requestId, status }` where `requestId` is the `exec` `session_id` (skipping delivery if no `session_id` was established).
 2. In ChatGPT **Settings → Plugins → your plugin**, click **Refresh tools** after enabling `slots.events` so ChatGPT re-runs `server/discover`, `tools/list`, and `events/list`.
-3. Confirm your ChatGPT or Dot workspace supports MCP Events subscriptions before relying on push delivery; fall back to `session_inspect` polling otherwise.
+3. Confirm your ChatGPT or ChatGPT dots workspace supports MCP Events subscriptions before relying on push delivery; fall back to `session_inspect` polling otherwise.
 
 ## License
 

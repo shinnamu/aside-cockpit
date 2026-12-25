@@ -1,6 +1,6 @@
 # <img src="https://www.sauna.ai/apple-touch-icon.png" width="24" height="24" align="absmiddle" alt="Sauna" /> Sauna Client Guide
 
-Connect **Sauna** (`app.sauna.ai`, web, Slack, and iMessage) to the HTTP server over HTTPS with OAuth 2.1 and Dynamic Client Registration (DCR). This setup does not push completion callbacks back to Sauna; poll `session_inspect` when `exec` returns `running`.
+Connect **Sauna** (`app.sauna.ai`, iOS, iMessage, WhatsApp, and Slack) to the HTTP server over HTTPS with OAuth 2.1 and Dynamic Client Registration (DCR). This setup does not push completion callbacks back to Sauna; poll `session_inspect` when `exec` returns `running`.
 
 ## Requirements
 
