@@ -9,7 +9,7 @@ Reference guide for connecting Pally to core `aside-cockpit` over Streamable HTT
 
 ## Requirements
 
-- `aside-cockpit` installed (Node.js 22+ and `aside` CLI)
+- `aside-cockpit` installed (Node.js 22.18+ and `aside` CLI)
 - Public HTTPS endpoint (Tailscale Funnel or a TLS reverse proxy) when exposing `aside-cockpit` to Pally
 
 ## Start the Core Server (Inbound to Aside)
@@ -56,7 +56,7 @@ tailscale funnel --bg --https=443 --set-path=/.well-known/oauth-protected-resour
 
 ## Push Completion Back to Pally (`createPallyOnDone`)
 
-Instead of making Pally poll for long browser tasks, wire `createPallyOnDone` as the `onDone` hook after running `node integrations/pally/cli.js login` once. When an `exec` call backgrounds past `timeout_sec`, the server sends a concise `[aside]` message to Pally (`status`, `session_id`, and a `session_inspect` hint when truncated) and auto-refreshes expired OAuth tokens on `401`:
+Instead of making Pally poll for long browser tasks, wire `createPallyOnDone` as the `onDone` hook after running `node integrations/pally/cli.ts login` once. When an `exec` call backgrounds past `timeout_sec`, the server sends a concise `[aside]` message to Pally (`status`, `session_id`, and a `session_inspect` hint when truncated) and auto-refreshes expired OAuth tokens on `401`:
 
 ```js
 import { runCli } from 'aside-cockpit/cli';
@@ -91,9 +91,9 @@ await runCli(['serve'], { env: process.env, logger, onDone });
 To send messages from Aside to Pally (`message_pally` / `check_pally`), authenticate once with the Pally OAuth 2.1 CLI:
 
 ```bash
-node integrations/pally/cli.js login
-node integrations/pally/cli.js status
-node integrations/pally/cli.js send "Check whether the summary arrived."
+node integrations/pally/cli.ts login
+node integrations/pally/cli.ts status
+node integrations/pally/cli.ts send "Check whether the summary arrived."
 ```
 
 See [`integrations/pally/README.md`](../../integrations/pally/README.md) for all CLI flags, token storage options, and library exports (`aside-cockpit/pally`).

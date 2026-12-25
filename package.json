@@ -22,7 +22,7 @@
   ],
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "bin": {
     "aside-cockpit": "bin/aside-cockpit"
@@ -40,23 +40,34 @@
     "server.json"
   ],
   "exports": {
-    ".": "./src/server.js",
-    "./aside": "./src/aside.js",
-    "./cli": "./src/cli.js",
-    "./config": "./src/config.js",
-    "./http": "./src/http.js",
-    "./inflight": "./src/inflight.js",
-    "./log": "./src/log.js",
-    "./parse": "./src/parse.js",
-    "./run": "./src/run.js",
-    "./server": "./src/server.js",
-    "./stdio": "./src/stdio.js",
-    "./poke": "./integrations/poke/poke.js",
-    "./pally": "./integrations/pally/pally.js"
+    ".": "./src/server.ts",
+    "./aside": "./src/aside.ts",
+    "./cli": "./src/cli.ts",
+    "./config": "./src/config.ts",
+    "./http": "./src/http.ts",
+    "./inflight": "./src/inflight.ts",
+    "./log": "./src/log.ts",
+    "./parse": "./src/parse.ts",
+    "./run": "./src/run.ts",
+    "./server": "./src/server.ts",
+    "./stdio": "./src/stdio.ts",
+    "./poke": "./integrations/poke/poke.ts",
+    "./pally": "./integrations/pally/pally.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "test:unit": "node --test test/tools-snapshot.test.ts test/exec-inflight.test.ts test/sessions-and-parsers.test.ts test/transport-http-stdio.test.ts test/slots.test.ts test/cli-contract.test.ts test/zero-comments.test.ts test/no-env-in-lib.test.ts test/poke-integration.test.ts test/pally-integration.test.ts test/oauth.test.ts test/memory-deny-and-prefix.test.ts test/seat-ownership.test.ts test/dot-events.test.ts",
+    "test:smoke": "node --test test/live-aside-smoke.test.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.5.0",
     "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
   }
 }

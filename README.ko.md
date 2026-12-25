@@ -18,11 +18,11 @@
 
 원격 클라이언트에는 Streamable HTTP로, 같은 기기에서는 stdio로 실행합니다. [클라이언트 고르기](#클라이언트) · [도구 아홉 개 보기](#도구)
 
-Aside의 공식 제품이 아닌 개인 프로젝트입니다. 공개 배포본에는 테스트를 거친 TypeScript 프로젝트에서 내보낸 JavaScript 핵심 모듈 열 개와 런타임 의존성 세 개가 들어 있습니다. 따로 빌드할 필요는 없습니다.
+Aside의 공식 제품이 아닌 개인 프로젝트입니다. TypeScript 핵심 모듈 열 개와 런타임 의존성 세 개, 단위 테스트 스위트가 들어 있으며 Node.js 22.18 이상에서 별도 빌드 없이 바로 실행됩니다.
 
 ## 빠른 시작
 
-호스트 기기(macOS, Windows, Linux)에 Node.js 22 이상과 `aside` CLI가 필요합니다.
+호스트 기기(macOS, Windows, Linux)에 Node.js 22.18 이상과 `aside` CLI가 필요합니다.
 
 ```bash
 git clone https://github.com/shinnamu/aside-cockpit.git
@@ -92,7 +92,7 @@ node bin/aside-cockpit tools [--json]
 
 표준 Streamable HTTP(Bearer·OAuth 2.1)나 로컬 `stdio`를 지원하는 다른 MCP 클라이언트(Grok, Grok Bot, Perplexity, Mistral Vibe, Manus, Cursor, Codex CLI, Raycast 등)도 별도 어댑터 없이 위의 [빠른 시작](#빠른-시작) 설정으로 바로 연결할 수 있습니다. Aside와 같은 기기에서 실행하는 로컬 CLI는 원격 HTTP나 `aside-cockpit`의 세션·메모리 격리 기능이 필요한 경우가 아니면 공식 `aside mcp` 직결이 기본입니다.
 
-서버는 기본 설정에서 최대 20초 동안 작업이 끝나기를 기다립니다. `running`이 돌아오면 세션 ID를 보관해두고 `poll_after_sec`에 지정된 초만큼 기다린 뒤 다시 확인합니다. 내장 완료 푸시는 Poke(`integrations/poke/serve.js`)와 Pally(`aside-cockpit/pally`의 `createPallyOnDone`)에서 쓸 수 있고, 코어에는 MCP Events 웹훅용 선택형 `slots.events` 훅이 들어 있습니다. [요청 흐름 보기](#동작-방식)
+서버는 기본 설정에서 최대 20초 동안 작업이 끝나기를 기다립니다. `running`이 돌아오면 세션 ID를 보관해두고 `poll_after_sec`에 지정된 초만큼 기다린 뒤 다시 확인합니다. 내장 완료 푸시는 Poke(`integrations/poke/serve.ts`)와 Pally(`aside-cockpit/pally`의 `createPallyOnDone`)에서 쓸 수 있고, 코어에는 MCP Events 웹훅용 선택형 `slots.events` 훅이 들어 있습니다. [요청 흐름 보기](#동작-방식)
 
 ## 기본 안전장치
 

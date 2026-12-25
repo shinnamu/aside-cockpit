@@ -14,7 +14,7 @@ Connect **Gemini app / Gemini Agent** (web and mobile) over HTTPS with OAuth 2.1
 
 ## Requirements
 
-- `aside-cockpit` installed (Node.js 22+ and `aside` CLI)
+- `aside-cockpit` installed (Node.js 22.18+ and `aside` CLI)
 - Public HTTPS endpoint (Tailscale Funnel or a TLS reverse proxy)
 
 ## Start the Core Server with OAuth 2.1

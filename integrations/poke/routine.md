@@ -40,13 +40,13 @@ Audit Poke <-> aside-cockpit interactions from the last 24 hours (read-only).
    - Repeated `tool_rejected` errors (>=2) or failed `poke_push` deliveries
    - If evidence is incomplete or ambiguous, mark `Unknown` and stay silent (do not guess or critique style).
 5. Guardrails (black-box memory has no git revert): never perform external sends, purchases, deletions, or account changes, and never push broad persona or policy rewrites. If verified drift occurred, send at most ONE narrow factual or tool-arg correction citing the exact Poke claim and ground-truth `session_id` (or log event) via:
-   `node /path/to/aside-cockpit/integrations/poke/cli.js ask --timeout 60 "<exact claim vs ground-truth session_id + single factual/arg delta>"`
-   (read `POKE_API_KEY` from the environment or OS keychain; never paste keys into the prompt. `cli.js ask` already wraps `[aside] [callback]` and the silent-reply instruction).
+   `node /path/to/aside-cockpit/integrations/poke/cli.ts ask --timeout 60 "<exact claim vs ground-truth session_id + single factual/arg delta>"`
+   (read `POKE_API_KEY` from the environment or OS keychain; never paste keys into the prompt. `cli.ts ask` already wraps `[aside] [callback]` and the silent-reply instruction).
 6. Record every sent `callback_reply` in your routine ledger (`date | trigger | session_id | summary | next-run rejection/drift delta`) and check whether prior corrections improved rates before repeating. If 0 issues occurred, state `All clear (0 rejections, 0 verified drift).`
 ```
 
 ## Setup
 
-1. Ensure `/path/to/aside-cockpit/integrations/poke/serve.js` is running with `POKE_API_KEY` set (so `callback_reply` is active).
+1. Ensure `/path/to/aside-cockpit/integrations/poke/serve.ts` is running with `POKE_API_KEY` set (so `callback_reply` is active).
 2. Create an Aside Routine with the prompt above, your `/path/to/aside-cockpit`, and your preferred schedule.
 3. Start with `guard` permission mode and run one manual check to confirm the log paths and chat channel read cleanly.

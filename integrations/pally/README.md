@@ -4,7 +4,7 @@ Send a request to Pally from a terminal and collect the reply. For the other dir
 
 ## Requirements
 
-- `aside-cockpit` installed (Node.js 22+)
+- `aside-cockpit` installed (Node.js 22.18+)
 - A Pally account with access to `https://api.app.pally.com/mcp`
 
 ## Login
@@ -12,7 +12,7 @@ Send a request to Pally from a terminal and collect the reply. For the other dir
 Run `login` and open the printed authorization URL in your browser:
 
 ```bash
-node integrations/pally/cli.js login
+node integrations/pally/cli.ts login
 ```
 
 Tokens are saved with mode `0600` at `$ASIDE_COCKPIT_PALLY_TOKEN_PATH` (default: `~/.local/state/aside-cockpit/pally-oauth.json`).
@@ -22,21 +22,21 @@ Tokens are saved with mode `0600` at `$ASIDE_COCKPIT_PALLY_TOKEN_PATH` (default:
 Check connection state (never prints raw tokens):
 
 ```bash
-node integrations/pally/cli.js status
+node integrations/pally/cli.ts status
 ```
 
 `send` calls `message_pally` with `text`. Add `--wait` to check a pending turn until it finishes:
 
 ```bash
-node integrations/pally/cli.js send "Check whether my trip itinerary arrived."
-node integrations/pally/cli.js send --wait "Summarize today's updates."
+node integrations/pally/cli.ts send "Check whether my trip itinerary arrived."
+node integrations/pally/cli.ts send --wait "Summarize today's updates."
 ```
 
 Check a pending turn (or omit `turn_id` for the newest turn) via `check_pally`:
 
 ```bash
-node integrations/pally/cli.js check
-node integrations/pally/cli.js check "$TURN_ID"
+node integrations/pally/cli.ts check
+node integrations/pally/cli.ts check "$TURN_ID"
 ```
 
 ## Environment Variables

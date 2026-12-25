@@ -11,7 +11,7 @@ Connect **ChatGPT** (web, desktop, and mobile apps) and **Dot** to a remote HTTP
 
 ## Requirements
 
-- `aside-cockpit` installed (Node.js 22+ and `aside` CLI)
+- `aside-cockpit` installed (Node.js 22.18+ and `aside` CLI)
 - Public HTTPS endpoint (Tailscale Funnel or a TLS reverse proxy)
 
 ## Start the Core Server with OAuth 2.1

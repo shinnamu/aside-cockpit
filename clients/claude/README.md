@@ -12,7 +12,7 @@ For **Claude** web, desktop, mobile (iOS/Android), Cowork, and **Claude Duet**, 
 
 ## Requirements
 
-- `aside-cockpit` installed (Node.js 22+ and `aside` CLI)
+- `aside-cockpit` installed (Node.js 22.18+ and `aside` CLI)
 - Public HTTPS endpoint (Tailscale Funnel or a TLS reverse proxy) for remote `claude.ai` connectors
 
 ## Start the Core Server with OAuth 2.1

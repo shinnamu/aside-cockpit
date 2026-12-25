@@ -4,7 +4,7 @@ Connect Muse to the HTTP server with a Bearer token. The server labels new sessi
 
 ## Requirements
 
-- `aside-cockpit` installed (Node.js 22+ and `aside` CLI)
+- `aside-cockpit` installed (Node.js 22.18+ and `aside` CLI)
 - Public HTTPS endpoint (Tailscale Funnel or a TLS reverse proxy) when connecting from Muse web (`muse.ai`)
 
 ## Start the Core Server

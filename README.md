@@ -18,11 +18,11 @@ with      exec → running + session_id
 
 Run the server over Streamable HTTP for a remote client or over stdio on the same machine. [Choose a client](#clients) or [see the nine tools](#tools).
 
-This is an unofficial project, not an Aside product. The public distribution contains ten JavaScript core modules and three runtime dependencies, exported from a tested TypeScript project. It needs no build step.
+This is an unofficial project, not an Aside product. It contains ten TypeScript core modules, three runtime dependencies, and a unit test suite, and runs directly on Node.js 22.18+ with no build step.
 
 ## Quick Start
 
-Requires Node.js 22+ and the `aside` CLI on the host machine (macOS, Windows, or Linux).
+Requires Node.js 22.18+ and the `aside` CLI on the host machine (macOS, Windows, or Linux).
 
 ```bash
 git clone https://github.com/shinnamu/aside-cockpit.git
@@ -92,7 +92,7 @@ node bin/aside-cockpit tools [--json]
 
 Any other MCP client that supports Streamable HTTP (Bearer or OAuth 2.1) or local `stdio` (such as Grok, Grok Bot, Perplexity, Mistral Vibe, Manus, Cursor, Codex CLI, or Raycast) works with the [Quick Start](#quick-start) setup above without a separate adapter. For local CLIs running on the same machine as Aside, prefer official `aside mcp` directly unless you need remote HTTP or `aside-cockpit`'s session/memory guards.
 
-By default, the server waits up to 20 seconds for a task. If it returns `running`, keep the session ID and wait `poll_after_sec` seconds before checking again. Built-in completion push is available for Poke (`integrations/poke/serve.js`) and Pally (`createPallyOnDone` in `aside-cockpit/pally`); core exposes an opt-in `slots.events` hook for MCP Events webhooks. [See the request sequence](#how-it-works).
+By default, the server waits up to 20 seconds for a task. If it returns `running`, keep the session ID and wait `poll_after_sec` seconds before checking again. Built-in completion push is available for Poke (`integrations/poke/serve.ts`) and Pally (`createPallyOnDone` in `aside-cockpit/pally`); core exposes an opt-in `slots.events` hook for MCP Events webhooks. [See the request sequence](#how-it-works).
 
 ## Safety Defaults
 
